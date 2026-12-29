@@ -8,7 +8,7 @@ Upload your resume as a PDF, paste a job description (or just a role title), and
 
 ## Screenshots
 ![landing page](/resume-matcher/public/screenshots/landing-page.png)
-![landing page](/resume-matcher/public/screenshots/result.png)
+![result page](/resume-matcher/public/screenshots/result.png)
 
 ## Features
 
