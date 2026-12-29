@@ -7,8 +7,8 @@ Upload your resume as a PDF, paste a job description (or just a role title), and
 **Live demo:** https://skillgap-eosin.vercel.app/
 
 ## Screenshots
-![landing page](/resume-matcher/public/screenshots/landing-page.png)
-![result page](/resume-matcher/public/screenshots/result.png)
+![landing page](public/screenshots/landing-page.png)
+![result page](public/screenshots/result.png)
 
 ## Features
 
