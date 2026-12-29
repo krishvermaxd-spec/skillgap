@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SkillGap
 
-## Getting Started
+Find the skills your resume is missing for a job.
 
-First, run the development server:
+Upload your resume as a PDF, paste a job description (or just a role title), and SkillGap shows what matches, what is missing and how to improve.
+
+**Live demo:** https://skillgap-eosin.vercel.app/
+
+## Screenshots
+![landing page](/resume-matcher/public/screenshots/landing-page.png)
+![landing page](/resume-matcher/public/screenshots/result.png)
+
+## Features
+
+- Drag-and-drop PDF resume upload (up to 2 MB)
+- PDF text extraction on the server
+- Matched and missing skills
+- Suggestions to improve the resume
+- Estimated match score
+- Friendly message when the AI is busy or too slow
+- Emails and Indian mobile numbers are masked before text is sent to the AI
+
+## Tech stack
+
+- Next.js (App Router) and React
+- Tailwind CSS
+- Google Gemini API (`gemini-3.5-flash-lite`)
+- unpdf for PDF text extraction
+- React Bits for the animated title and background
+
+## How it works
+
+1. The browser sends the PDF and job description to `/api/match`.
+2. The server extracts the text and masks contact details.
+3. Gemini returns matched skills, missing skills and suggestions as structured JSON.
+4. The server calculates the score: `matched / (matched + missing) × 100`.
+
+If only a role title is given, the AI infers the skills usually expected for that role, so results may vary between tries.
+
+## Run locally
+
+```bash
+git clone https://github.com/krishvermaxd-spec/skillgap.git
+cd skillgap
+npm install
+```
+
+Create a `.env.local` file in the project root:
+
+```
+GEMINI_API_KEY=your_key_here
+```
+
+Then start the app and open http://localhost:3000:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Privacy
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Resume text is sent to Google's Gemini API for analysis. The app does not save uploaded files or results. Masking is basic, so names, addresses and links may still be sent.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Limitations
 
-## Learn More
+- Scanned (image-only) PDFs are not supported.
+- The score is an estimate, not a real ATS result, and every skill counts equally.
 
-To learn more about Next.js, take a look at the following resources:
+## Future improvements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Rate limiting
+- Saved match history
